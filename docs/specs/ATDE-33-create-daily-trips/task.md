@@ -4,3 +4,4 @@
   - Rojo: 3 archivos `create-daily-trips*.test.sql` fallan con 42883 (funciones inexistentes). Verde: 24/24; `pnpm test:db` 44 archivos, 718 pruebas OK.
 - [x] **ATDE-33-T02** — Job pg_cron `create-daily-trips` cada hora; prueba en `cron.job`; `pnpm db:types` (sin cambios esperados), `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
   - Rojo: prueba 15 de `create-daily-trips.test.sql` sin fila en `cron.job`. Verde: `pnpm test:db` 44 archivos, 719 OK; `db:types` sin cambios; typecheck, lint y `pnpm test` (236) OK.
+- [ ] **ATDE-33-T03** — Corrección de reviwer: excluir rutas de colegio inactivo; una empresa con zona horaria inválida se salta sin tumbar el lote (filtro contra `pg_timezone_names`) y el owner ya no puede guardar una zona inválida al editar su empresa (validación en update).
