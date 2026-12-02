@@ -3,7 +3,7 @@
 -- T4 D2 hoy en curso. C1 encargado de K1 (en T1), C2 de K2 (en T4). Una muestra previa en T1 y otra en T4.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(18);
+select plan(19);
 
 insert into auth.users (id, phone)
 select ('00000000-0000-0000-0000-0000000040' || u)::uuid, '5064010000' || n
@@ -84,7 +84,7 @@ select pg_temp.login('c1');
 select throws_ok(pg_temp.ping_sql(1), '42501', null, 'padre no escribe muestras');
 select results_eq('select distinct trip_id from public.location_pings',
   $$values ('00000000-0000-0000-0000-0000000404a1'::uuid)$$, 'padre lee solo las muestras del viaje de su hijo');
-select throws_ok(format('select 1 from public.%I', to_char(now() at time zone 'UTC', '"location_pings_y"YYYY"m"MM')),
+select throws_ok(format('select 1 from private.%I', to_char(now() at time zone 'UTC', '"location_pings_y"YYYY"m"MM')),
   '42501', null, 'padre no lee directo de la partición');
 select pg_temp.login('c2');
 select results_eq('select distinct trip_id from public.location_pings',
@@ -97,6 +97,8 @@ reset role;
 set local role anon;
 select throws_ok(pg_temp.ping_sql(1), '42501', null, 'anon no escribe muestras');
 select throws_ok('select 1 from public.location_pings', '42501', null, 'anon no lee muestras');
+select throws_ok(format('select 1 from private.%I', to_char(now() at time zone 'UTC', '"location_pings_y"YYYY"m"MM')),
+  '42501', null, 'anon no lee directo de la partición');
 reset role;
 
 update public.trips set status = 'completed' where id = '00000000-0000-0000-0000-0000000404a1';

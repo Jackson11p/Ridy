@@ -33,15 +33,15 @@ from (values ('2020-01-20 08:00+00'), ('2020-02-09 11:59:59.999999+00'), ('2020-
 
 select results_eq($$select * from private.purge_location_pings('2020-03-10 12:00+00')$$,
   $$values (1, 1::bigint)$$, 'purga dropea el mes vencido y borra una fila de febrero');
-select is(to_regclass('public.location_pings_y2020m01'), null, 'la partición de enero ya no existe');
-select is(to_regclass('public.location_pings_y2020m02')::text, 'location_pings_y2020m02',
+select is(to_regclass('private.location_pings_y2020m01'), null, 'la partición de enero ya no existe');
+select is(to_regclass('private.location_pings_y2020m02')::text, 'private.location_pings_y2020m02',
   'la partición que cruza el corte se conserva');
 select results_eq($$select created_at from public.location_pings order by created_at$$,
   $$values ('2020-02-09 12:00+00'::timestamptz), ('2020-02-20 08:00+00'::timestamptz),
     ('2020-03-05 08:00+00'::timestamptz)$$, 'borra justo antes del corte y conserva desde el corte');
 select results_eq($$select * from private.purge_location_pings('2020-03-10 12:00+00')$$,
   $$values (0, 0::bigint)$$, 'repetir la purga es idempotente');
-select isnt(to_regclass(to_char(now() at time zone 'UTC', '"public.location_pings_y"YYYY"m"MM')), null,
+select isnt(to_regclass(to_char(now() at time zone 'UTC', '"private.location_pings_y"YYYY"m"MM')), null,
   'la purga no toca la partición del mes actual');
 
 set local role authenticated;
