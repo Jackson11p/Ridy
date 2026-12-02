@@ -23,7 +23,65 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "guardians": {
+            "attendance": {
+                  Row: {
+                    "created_at": string,"id": string,"operator_id": string,"status": Database["public"]['Enums']["attendance_status"],"student_id": string,"trip_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"operator_id": string,"status"?: Database["public"]['Enums']["attendance_status"],"student_id": string,"trip_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"operator_id"?: string,"status"?: Database["public"]['Enums']["attendance_status"],"student_id"?: string,"trip_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "attendance_operator_id_fkey"
+      columns: ["operator_id"]
+isOneToOne: false
+      referencedRelation: "operators"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attendance_student_id_operator_id_fkey"
+      columns: ["student_id","operator_id"]
+isOneToOne: false
+      referencedRelation: "students"
+      referencedColumns: ["id","operator_id"]
+    },{
+      foreignKeyName: "attendance_trip_id_operator_id_fkey"
+      columns: ["trip_id","operator_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id","operator_id"]
+    }
+                  ]
+                },"calendar_days": {
+                  Row: {
+                    "active": boolean,"created_at": string,"day": string,"id": string,"operator_id": string,"reason": string | null,"school_id": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"day": string,"id"?: string,"operator_id": string,"reason"?: string | null,"school_id"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"day"?: string,"id"?: string,"operator_id"?: string,"reason"?: string | null,"school_id"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "calendar_days_operator_id_fkey"
+      columns: ["operator_id"]
+isOneToOne: false
+      referencedRelation: "operators"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "calendar_days_school_id_operator_id_fkey"
+      columns: ["school_id","operator_id"]
+isOneToOne: false
+      referencedRelation: "schools"
+      referencedColumns: ["id","operator_id"]
+    }
+                  ]
+                },"guardians": {
                   Row: {
                     "active": boolean,"created_at": string,"id": string,"operator_id": string,"profile_id": string,"receives_notifications": boolean,"relationship": Database["public"]['Enums']["guardian_relationship"],"student_id": string,"updated_at": string
                   }
@@ -251,6 +309,82 @@ isOneToOne: false
       referencedColumns: ["id","operator_id"]
     }
                   ]
+                },"trip_events": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"operator_id": string,"student_id": string | null,"trip_id": string,"type": Database["public"]['Enums']["trip_event_type"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"operator_id": string,"student_id"?: string | null,"trip_id": string,"type": Database["public"]['Enums']["trip_event_type"]
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"operator_id"?: string,"student_id"?: string | null,"trip_id"?: string,"type"?: Database["public"]['Enums']["trip_event_type"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "trip_events_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "trip_events_operator_id_fkey"
+      columns: ["operator_id"]
+isOneToOne: false
+      referencedRelation: "operators"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "trip_events_student_id_operator_id_fkey"
+      columns: ["student_id","operator_id"]
+isOneToOne: false
+      referencedRelation: "students"
+      referencedColumns: ["id","operator_id"]
+    },{
+      foreignKeyName: "trip_events_trip_id_operator_id_fkey"
+      columns: ["trip_id","operator_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id","operator_id"]
+    }
+                  ]
+                },"trips": {
+                  Row: {
+                    "created_at": string,"driver_id": string,"ended_at": string | null,"id": string,"operator_id": string,"route_id": string,"service_date": string,"started_at": string | null,"status": Database["public"]['Enums']["trip_status"],"updated_at": string,"vehicle_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"driver_id": string,"ended_at"?: string | null,"id"?: string,"operator_id": string,"route_id": string,"service_date": string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["trip_status"],"updated_at"?: string,"vehicle_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"driver_id"?: string,"ended_at"?: string | null,"id"?: string,"operator_id"?: string,"route_id"?: string,"service_date"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["trip_status"],"updated_at"?: string,"vehicle_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "trips_driver_id_fkey"
+      columns: ["driver_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "trips_operator_id_fkey"
+      columns: ["operator_id"]
+isOneToOne: false
+      referencedRelation: "operators"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "trips_route_id_operator_id_fkey"
+      columns: ["route_id","operator_id"]
+isOneToOne: false
+      referencedRelation: "routes"
+      referencedColumns: ["id","operator_id"]
+    },{
+      foreignKeyName: "trips_vehicle_id_operator_id_fkey"
+      columns: ["vehicle_id","operator_id"]
+isOneToOne: false
+      referencedRelation: "vehicles"
+      referencedColumns: ["id","operator_id"]
+    }
+                  ]
                 },"vehicles": {
                   Row: {
                     "active": boolean,"capacity": number,"created_at": string,"default_driver_id": string | null,"id": string,"operator_id": string,"plate": string,"updated_at": string
@@ -311,7 +445,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "guardian_relationship": "mother"|"father"|"grandparent"|"legal_guardian"|"other","membership_role": "owner"|"driver"|"staff","route_shift": "am"|"pm"
+            "attendance_status": "expected"|"absent_notified"|"boarded"|"no_show"|"delivered","guardian_relationship": "mother"|"father"|"grandparent"|"legal_guardian"|"other","membership_role": "owner"|"driver"|"staff","route_shift": "am"|"pm","trip_event_type": "started"|"near_stop"|"arrived_at_school"|"ended"|"driver_changed"|"vehicle_changed"|"issue","trip_status": "scheduled"|"in_progress"|"completed"|"cancelled"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -431,7 +565,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "guardian_relationship": ["mother", "father", "grandparent", "legal_guardian", "other"],"membership_role": ["owner", "driver", "staff"],"route_shift": ["am", "pm"]
+            "attendance_status": ["expected", "absent_notified", "boarded", "no_show", "delivered"],"guardian_relationship": ["mother", "father", "grandparent", "legal_guardian", "other"],"membership_role": ["owner", "driver", "staff"],"route_shift": ["am", "pm"],"trip_event_type": ["started", "near_stop", "arrived_at_school", "ended", "driver_changed", "vehicle_changed", "issue"],"trip_status": ["scheduled", "in_progress", "completed", "cancelled"]
           }
         }
 } as const
