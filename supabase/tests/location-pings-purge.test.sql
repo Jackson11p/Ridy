@@ -54,8 +54,8 @@ reset role;
 select has_extension('pg_cron', 'pg_cron instalado');
 select results_eq($$select jobname::text, schedule, command from cron.job
   where jobname like 'location-pings-%' order by jobname$$,
-  $$values ('location-pings-partitions', '0 3 * * *', 'select private.ensure_location_pings_partitions()'),
-    ('location-pings-purge', '30 3 * * *', 'select private.purge_location_pings()')$$,
+  $$values ('location-pings-partitions', '0 9 * * *', 'select private.ensure_location_pings_partitions()'),
+    ('location-pings-purge', '30 9 * * *', 'select private.purge_location_pings()')$$,
   'pg_cron tiene los jobs diarios de particiones y purga');
 
 select * from finish();

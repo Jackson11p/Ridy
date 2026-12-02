@@ -1,9 +1,9 @@
 -- ATDE-32-T01: escribe solo el chofer de un viaje de hoy en curso; lee solo el padre del viaje mientras está en curso.
 -- Empresa A: D1 y D2 choferes, E1 dueño, F1 staff. T1 D1 hoy en curso, T2 D1 hoy programado, T3 D1 ayer en curso,
--- T4 D2 hoy en curso. C1 encargado de K1 (en T1), C2 de K2 (en T4). Una muestra previa en T1 y otra en T4.
+-- T4 D2 hoy en curso. C1 encargado de K1 (en T1 y T3), C2 de K2 (en T4). Una muestra previa en T1, T3 y T4.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(20);
 
 insert into auth.users (id, phone)
 select ('00000000-0000-0000-0000-0000000040' || u)::uuid, '5064010000' || n
@@ -41,11 +41,11 @@ from (values (1, 'c1'), (2, 'c2')) as g (k, p);
 insert into public.attendance (operator_id, trip_id, student_id)
 select '00000000-0000-0000-0000-00000040aaaa', ('00000000-0000-0000-0000-0000000404a' || t)::uuid,
   ('00000000-0000-0000-0000-0000000405a' || k)::uuid
-from (values (1, 1), (4, 2)) as a (t, k);
+from (values (1, 1), (3, 1), (4, 2)) as a (t, k);
 insert into public.location_pings (operator_id, trip_id, location)
 select '00000000-0000-0000-0000-00000040aaaa', ('00000000-0000-0000-0000-0000000404a' || t)::uuid,
   extensions.st_setsrid(extensions.st_makepoint(-84.1, 9.9), 4326)::extensions.geography
-from (values (1), (4)) as p (t);
+from (values (1), (3), (4)) as p (t);
 
 create function pg_temp.ping_sql(trip int) returns text language sql as $$
   select format($q$insert into public.location_pings (operator_id, trip_id, location) values
@@ -86,6 +86,8 @@ select results_eq('select distinct trip_id from public.location_pings',
   $$values ('00000000-0000-0000-0000-0000000404a1'::uuid)$$, 'padre lee solo las muestras del viaje de su hijo');
 select throws_ok(format('select 1 from private.%I', to_char(now() at time zone 'UTC', '"location_pings_y"YYYY"m"MM')),
   '42501', null, 'padre no lee directo de la partición');
+select is_empty($$select 1 from public.location_pings where trip_id = '00000000-0000-0000-0000-0000000404a3'$$,
+  'padre no lee un viaje de ayer aún en curso');
 select pg_temp.login('c2');
 select results_eq('select distinct trip_id from public.location_pings',
   $$values ('00000000-0000-0000-0000-0000000404a4'::uuid)$$, 'otro padre no lee el viaje ajeno');
