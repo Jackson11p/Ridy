@@ -11,10 +11,9 @@ Registrar cada viaje del día (ruta concreta con buseta y chofer reales), el est
 - Todas con `operator_id`, UUID, fechas en UTC y sin borrado físico (se cancela o desactiva).
 
 ## Acceso (RLS)
-- Dueño/staff: todo lo de su empresa.
+- Dueño/staff: todo lo de su empresa; nadie ve otra empresa; `anon` nada.
 - Chofer: solo sus viajes de **hoy** (fecha local de la empresa), su asistencia, su bitácora y los niños y paradas de esos viajes.
 - Padre: viajes, asistencia y eventos de sus hijos activos; nunca datos de otros niños.
-- Nadie ve ni toca otra empresa; `anon` nada.
 
 ## Criterios de aceptación
 - [ ] Las 4 tablas existen con RLS y pruebas pgTAP por rol (dueño, staff, chofer, padre, otra empresa, anon).
