@@ -6,6 +6,7 @@
   - Rojo: attendance.test.sql y attendance-roles.test.sql fallan con `relation "public.attendance" does not exist`. Verde: 27/27; `pnpm test:db` 543 OK.
 - [x] **ATDE-31-T03** — `trip_events` + `trip_event_type`, solo agregar; RLS owner/staff, chofer de hoy, padre solo eventos generales o de su hijo.
   - Rojo: trip-events.test.sql y trip-events-roles.test.sql fallan con `relation "public.trip_events" does not exist`. Verde: 23/23; `pnpm test:db` 566 OK.
-- [ ] **ATDE-31-T04** — `calendar_days` por empresa o colegio; RLS solo owner/staff; único activo por día.
+- [x] **ATDE-31-T04** — `calendar_days` por empresa o colegio; RLS solo owner/staff; único activo por día.
+  - Rojo: calendar-days.test.sql falla con `relation "public.calendar_days" does not exist`. Verde: 15/15; `pnpm test:db` 581 OK.
 - [ ] **ATDE-31-T05** — Chofer del viaje de hoy ve `students` y `route_stops` activas de ese viaje; nada de otros días ni rutas.
 - [ ] **ATDE-31-T06** — `pnpm db:types`; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
