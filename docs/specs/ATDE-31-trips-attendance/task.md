@@ -10,4 +10,5 @@
   - Rojo: calendar-days.test.sql falla con `relation "public.calendar_days" does not exist`. Verde: 15/15; `pnpm test:db` 581 OK.
 - [x] **ATDE-31-T05** — Chofer del viaje de hoy ve `students` y `route_stops` activas de ese viaje; nada de otros días ni rutas.
   - Rojo: trip-students-driver.test.sql 4/9 fallan (chofer no ve niños ni paradas). Verde: 9/9; `pnpm test:db` 590 OK (padre y owner/staff sin cambios).
-- [ ] **ATDE-31-T06** — `pnpm db:types`; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
+- [x] **ATDE-31-T06** — `pnpm db:types`; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
+  - Tipos regenerados (4 tablas y 3 enums nuevos). typecheck y lint OK; `pnpm test` 236/236; `pnpm test:db` 590/590.
