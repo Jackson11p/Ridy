@@ -2,7 +2,8 @@
 
 - [x] **ATDE-31-T01** — `trips` + `trip_status` + `operator_today`, validación de chofer, `is_trip_driver_today`; RLS owner/staff y chofer de hoy (pgTAP: otro día, otro chofer, membresía inactiva, otra empresa, anon).
   - Rojo: trips.test.sql y trips-driver.test.sql fallan con `relation "public.trips" does not exist`. Verde: 30/30; `pnpm test:db` 516 OK.
-- [ ] **ATDE-31-T02** — `attendance` + `attendance_status`; RLS owner/staff, chofer de hoy, padre de su hijo; política padre en `trips` vía asistencia de sus hijos.
+- [x] **ATDE-31-T02** — `attendance` + `attendance_status`; RLS owner/staff, chofer de hoy, padre de su hijo; política padre en `trips` vía asistencia de sus hijos.
+  - Rojo: attendance.test.sql y attendance-roles.test.sql fallan con `relation "public.attendance" does not exist`. Verde: 27/27; `pnpm test:db` 543 OK.
 - [ ] **ATDE-31-T03** — `trip_events` + `trip_event_type`, solo agregar; RLS owner/staff, chofer de hoy, padre solo eventos generales o de su hijo.
 - [ ] **ATDE-31-T04** — `calendar_days` por empresa o colegio; RLS solo owner/staff; único activo por día.
 - [ ] **ATDE-31-T05** — Chofer del viaje de hoy ve `students` y `route_stops` activas de ese viaje; nada de otros días ni rutas.
