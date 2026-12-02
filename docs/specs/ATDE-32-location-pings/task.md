@@ -4,4 +4,5 @@
   - Rojo: `location-pings*.test.sql` 0/30 (relation location_pings does not exist). Verde: 30/30; suite 39 archivos/657 OK.
 - [x] **ATDE-32-T02** — `purge_location_pings` + pg_cron (jobs diarios de particiones y purga); pgTAP con fechas simuladas, corte exacto e idempotencia.
   - Rojo: `location-pings-purge.test.sql` 0/10 (purge_location_pings no existe). Verde: 10/10; suite 40 archivos/667 OK.
-- [ ] **ATDE-32-T03** — `pnpm db:types`; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
+- [x] **ATDE-32-T03** — `pnpm db:types`; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
+  - Verde: db:types (+location_pings y particiones y2026m12/y2027m01); typecheck, lint OK; test 35 suites/236; test:db 40 archivos/667.

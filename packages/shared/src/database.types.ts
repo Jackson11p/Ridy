@@ -145,6 +145,54 @@ isOneToOne: false
       referencedColumns: ["id","operator_id"]
     }
                   ]
+                },"location_pings": {
+                  Row: {
+                    "created_at": string,"id": number,"location": unknown,"operator_id": string,"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"location": unknown,"operator_id": string,"trip_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"location"?: unknown,"operator_id"?: string,"trip_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "location_pings_trip_id_operator_id_fkey"
+      columns: ["trip_id","operator_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id","operator_id"]
+    }
+                  ]
+                },"location_pings_y2026m12": {
+                  Row: {
+                    "created_at": string,"id": number,"location": unknown,"operator_id": string,"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"location": unknown,"operator_id": string,"trip_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"location"?: unknown,"operator_id"?: string,"trip_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"location_pings_y2027m01": {
+                  Row: {
+                    "created_at": string,"id": number,"location": unknown,"operator_id": string,"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"location": unknown,"operator_id": string,"trip_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"location"?: unknown,"operator_id"?: string,"trip_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"memberships": {
                   Row: {
                     "active": boolean,"created_at": string,"id": string,"operator_id": string,"profile_id": string,"role": Database["public"]['Enums']["membership_role"],"updated_at": string
