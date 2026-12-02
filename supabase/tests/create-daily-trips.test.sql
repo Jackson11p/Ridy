@@ -3,7 +3,7 @@
 -- Calendario en create-daily-trips-calendar.test.sql; inactivos en create-daily-trips-inactive.test.sql.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(14);
+select plan(15);
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-0000000033a1', '50633000001'),
@@ -100,6 +100,9 @@ select is((select bool_or(has_function_privilege(r, f, 'execute'))
   false, 'ningún cliente tiene execute sobre las funciones de viajes diarios');
 select is(private.create_daily_trips('2026-03-11 07:00+00'), 1,
   'al pasar la medianoche de Costa Rica se crea su viaje siguiente');
+
+select results_eq($$select schedule, command from cron.job where jobname = 'create-daily-trips'$$,
+  $$values ('5 * * * *', 'select private.create_daily_trips()')$$, 'pg_cron crea los viajes cada hora');
 
 select * from finish();
 rollback;
