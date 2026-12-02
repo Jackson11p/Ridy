@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { TextField } from '@/components/text-field';
 
-import { CODE_LENGTH } from '../domain/rules';
+import { CODE_LENGTH } from '@/constants/auth';
 
 type CodeFieldProps = { value: string; onChangeText: (code: string) => void; onSubmit: () => void; error?: string };
 

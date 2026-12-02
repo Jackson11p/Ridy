@@ -1,5 +1,6 @@
 import { AuthError, errorCodeOf } from './auth-error';
-import { formatCountdown, formatPhone, isValidCode, RESEND_SECONDS, secondsUntilResend } from './rules';
+import { RESEND_SECONDS } from '@/constants/auth';
+import { formatCountdown, formatPhone, isValidCode, secondsUntilResend } from './rules';
 
 describe('isValidCode', () => {
   it.each(['123456', '000000'])('accepts %s', (code) => {
