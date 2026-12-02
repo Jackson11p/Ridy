@@ -286,6 +286,9 @@ isOneToOne: false
             "_meta_wa_otp_body":
 { Args: { "otp": string,"phone": string,"template": string }; Returns: Json
                            },
+"accept_invites":
+{ Args: { "profile": string }; Returns: number
+                           },
 "add_self_as_driver":
 { Args: { "operator_id": string }; Returns: string
                            },
