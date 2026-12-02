@@ -12,3 +12,4 @@
   - Rojo: trip-students-driver.test.sql 4/9 fallan (chofer no ve niños ni paradas). Verde: 9/9; `pnpm test:db` 590 OK (padre y owner/staff sin cambios).
 - [x] **ATDE-31-T06** — `pnpm db:types`; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
   - Tipos regenerados (4 tablas y 3 enums nuevos). typecheck y lint OK; `pnpm test` 236/236; `pnpm test:db` 590/590.
+- [ ] **ATDE-31-T07** — Corrección de reviwer: chofer de hoy no ve paradas de niños inactivos ni de rutas inactivas (como el padre); prueba de "hoy" que falle si se usa la fecha UTC en vez de la zona de la empresa.
