@@ -1,4 +1,4 @@
-import { CODE_LENGTH, RESEND_SECONDS } from './constants';
+import { CODE_LENGTH, RESEND_SECONDS } from './auth';
 
 describe('auth constants', () => {
   it('fija el largo del código y la espera para reenviar', () => {

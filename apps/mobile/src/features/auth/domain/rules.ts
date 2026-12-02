@@ -1,4 +1,4 @@
-import { CODE_LENGTH, RESEND_SECONDS } from '../constants';
+import { CODE_LENGTH, RESEND_SECONDS } from '@/constants/auth';
 
 const CODE = new RegExp(`^\\d{${CODE_LENGTH}}$`);
 const MS_PER_SECOND = 1000;

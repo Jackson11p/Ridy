@@ -1,5 +1,5 @@
 import { AuthError, errorCodeOf } from './auth-error';
-import { RESEND_SECONDS } from '../constants';
+import { RESEND_SECONDS } from '@/constants/auth';
 import { formatCountdown, formatPhone, isValidCode, secondsUntilResend } from './rules';
 
 describe('isValidCode', () => {

@@ -19,9 +19,8 @@ apps/mobile/
    │  ├─ infrastructure/ implementan contratos: Supabase, GPS, push
    │  ├─ ui/            componentes del feature; sin reglas
    │  │  └─ hooks/      custom hooks del feature (estado, TanStack Query)
-   │  ├─ constants.ts   constantes que comparten varios archivos del feature
    │  └─ index.ts       API pública del feature
-   ├─ constants.ts      constantes genéricas que comparten varios features
+   ├─ constants/        constantes compartidas: un archivo por feature o tema (`auth.ts`, …)
    ├─ components/       visuales genéricos, solo props
    ├─ hooks/            custom hooks genéricos (p. ej. `useTheme`)
    ├─ services/         cliente Supabase único y env
@@ -32,7 +31,7 @@ apps/mobile/
 - Entre features y desde `app/` se importa solo por `index.ts`.
 - Un feature crea solo las carpetas que usa (YAGNI).
 - Todo custom hook vive en un directorio `hooks/`: los del feature en `ui/hooks/`, los genéricos en `src/hooks/` (regla del usuario, ATDE-15-T16).
-- Constantes compartidas: si dos o más archivos usan una constante, vive en `constants.ts` (del feature, o `src/constants.ts` si la usan varios features). `constants.ts` solo exporta constantes: sin funciones, lógica ni I/O. Una constante de un solo archivo queda privada en ese archivo, y no se crea un `constants.ts` vacío (regla del usuario, RIDY-0005).
+- Constantes compartidas: si dos o más archivos usan una constante, vive en `src/constants/`, en un archivo por feature o tema (p. ej. `src/constants/auth.ts`). Esos archivos solo exportan constantes: sin funciones, lógica ni I/O. Una constante de un solo archivo queda privada en ese archivo, y no se crean archivos vacíos (regla del usuario, RIDY-0005).
 
 ## Decisión: runner
 
