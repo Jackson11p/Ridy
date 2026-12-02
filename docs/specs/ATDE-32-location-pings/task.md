@@ -6,3 +6,4 @@
   - Rojo: `location-pings-purge.test.sql` 0/10 (purge_location_pings no existe). Verde: 10/10; suite 40 archivos/667 OK.
 - [x] **ATDE-32-T03** — `pnpm db:types`; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
   - Verde: db:types (+location_pings y particiones y2026m12/y2027m01); typecheck, lint OK; test 35 suites/236; test:db 40 archivos/667.
+- [ ] **ATDE-32-T04** — Particiones en schema `private` (fuera de la API y de los tipos generados): `create_location_pings_partition` crea ahí; las ya creadas se mueven; tipos sin particiones.
