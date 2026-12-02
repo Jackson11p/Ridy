@@ -1,8 +1,7 @@
-export const CODE_LENGTH = 6;
+import { CODE_LENGTH, RESEND_SECONDS } from '../constants';
+
 const CODE = new RegExp(`^\\d{${CODE_LENGTH}}$`);
 const MS_PER_SECOND = 1000;
-
-export const RESEND_SECONDS = 60;
 
 export function isValidCode(code: string): boolean {
   return CODE.test(code);
