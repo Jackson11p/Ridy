@@ -6,3 +6,4 @@
   - Evidencia: rojo 404 `Function not found`; humo `functions serve`: sin JWT 401, JWT inválido 401, GET 405, chofer invitado `{"linked":1}` y luego `{"linked":0}`; rpc directa anon 401 / authenticated 403 (42501).
 - [x] **ATDE-27-T03** — `pnpm db:types`; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:db` verdes.
   - Evidencia: tipos con `accept_invites: { Args: { profile: string }; Returns: number }`; typecheck y lint OK; jest 22 suites / 143 OK; `pnpm test:db` 24 archivos / 457 OK.
+- [ ] **ATDE-27-T04** — Corrección de reviwer: partir `accept_invites` en funciones < 30 líneas (helper en `private`, execute solo para el owner/service_role) y repartir pruebas en archivos < 150 líneas, sumando chofer con membership driver previa activa (acepta) e inactiva (queda pendiente) e insert de `anon` en `guardians`/`memberships`.

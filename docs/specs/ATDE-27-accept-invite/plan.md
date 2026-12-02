@@ -10,7 +10,7 @@
   - Vínculo inactivo → no toca nada (decide el transportista).
 - Rol (`role = 'driver'`): misma lógica sobre `memberships (profile, operator, role)`. Otros roles se ignoran (solo driver se invita hoy).
 - Aceptar = `accepted_at = now()`. Devuelve `int` con vínculos creados.
-- Reusa `private.set_updated_at` (triggers existentes); no agrega helpers.
+- Reusa `private.set_updated_at`. Funciones < 30 líneas (§4): la comprobación "vínculo previo" va en un helper `private` (solo `service_role`).
 
 ## Módulo 2: Edge Function `supabase/functions/accept-invite/index.ts`
 - Deno 2 (edge runtime local ya habilitado). Dep: `npm:@supabase/supabase-js@2` (misma lib aprobada en §2).
